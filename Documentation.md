@@ -40,7 +40,7 @@ help(x)                 # brings you to Python's interactive help screen showing
 ```
 
 
-### How to iterate over the children of any object x
+### How to access the children of any object x
 ```python
 ## method 1: by returning a list of a specific entity
 
@@ -55,18 +55,10 @@ x.rimes()                # returns a list of Rimes
 x.nuclei()               # returns a list of Nuclei
 x.codae()                # returns a list of Codae
 x.phonemes()             # returns a list of Phonemes
+x.ents('Word')           # returns a list of Words
+x.ents('Word',flattenList=False)  # returns a list of (list of [differently stressed, weighted, etc] Words)s
+x.ents('Word',False)              # returns a list of (list of [differently stressed, weighted, etc] Words)s
 
-# all of these call: x.ents('_classname_')
-# eg:
-x.ents('Word')       # returns a list of Syllable
-
-# one caveat:
-#   x.words() and x.ents('Word') by default return a list of Words
-#   if you want a list of lists of Words, where the second list is
-#   among different pronunciations, stressings, weightsings of a Word, use:
-x.ents('Word',flattenList=False)
-#   or:
-x.ents('Word',False)
 
 ## method 2: using x.children and x.descendants()
 import prosodic as p
@@ -77,4 +69,22 @@ t.descendants()  # A: stanzas
 #   whereas .descendants() always make sure the list is 'flat' (ie, not made of lists)
 ```
 
+### [Python] How to iterate over lists
+```python
+for w in t.words():
+  print w
+```
 
+### How to access the features of any object x
+```python
+w=p.Word('vocalization')
+s1=w.syllables()[0]        # first syllable
+s1.feature()               # return dictionary of all features
+s1.feature('prom.stress')  # return value of this feature if found
+
+w.feature('voice')                   # did not find feature here; returns nothing
+w.feature('voice',searchforit=True)  # goes looking for it, returns: [(v, True), (k, False), (l, True), (z, True), (t, False), (n, True)]
+w.feature('voice',True)              # same as above
+w.feature('+voice',True)             # returns: [v, l, z, n]
+w.feature('-voice',True)             # returns: [k, t]
+```
