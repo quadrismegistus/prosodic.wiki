@@ -83,8 +83,8 @@ s1.feature()               # return dictionary of all features
 s1.feature('prom.stress')  # return value of this feature if found
 
 w.feature('voice')                   # did not find feature here; returns nothing
-w.feature('voice',searchforit=True)  # returns: [(v, True), (k, False), (l, True), (z, True), (t, False), (n, True)]
+w.feature('voice',searchforit=True)  # returns: [(v, True), (k, False), (l, True), (z, True)]
 w.feature('voice',True)              # same as above
-w.feature('+voice',True)             # returns: [v, l, z, n]
-w.feature('-voice',True)             # returns: [k, t]
+w.feature('+voice',True)             # returns: [v, l, z]
+w.feature('-voice',True)             # returns: [k]
 ```
