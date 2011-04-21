@@ -41,7 +41,7 @@ help(x)                 # brings you to Python's interactive help screen showing
 
 
 ### How to access the children of any object x
-#### method 1: by returning a list of a specific entity
+method 1: by returning a list of a specific entity
 ```python
 x.texts()                # returns a list of Texts
 x.stanzas()              # returns a list of Stanzas
@@ -59,7 +59,7 @@ x.ents('Word',flattenList=False)  # returns a list of (list of [differently stre
 x.ents('Word',False)              # returns a list of (list of [differently stressed, weighted, etc] Words)s
 ```
 
-#### method 2: using x.children and x.descendants()
+method 2: using x.children and x.descendants()
 ```python
 import prosodic as p
 t = p.Text('Q: if i am a text/to what/do I give birth?')
