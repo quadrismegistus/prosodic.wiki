@@ -1,12 +1,9 @@
-Two main "styles" of Prosodic:
-
 ## Front-end
 ### How to initiate prosodic
 ```python
 cd prosodic
 python prosodic.py
 ```
-
 
 
 ## Back-end
@@ -61,9 +58,13 @@ x.phonemes()               # returns a list of Stanzas
 # eg:
 x.ents('Word')       # returns a list of Syllable
 
-# one caveat: x.words() and x.ents('Word') by default return a list of Words
-# if you want a list of lists of Words, where the second list is among different pronunciations, stressings, weightsings of a Word, use:
+# one caveat:
+#   x.words() and x.ents('Word') by default return a list of Words
+#   if you want a list of lists of Words, where the second list is
+#   among different pronunciations, stressings, weightsings of a Word, use:
 x.ents('Word',flattenList=False)
+#   or:
+x.ents('Word',False)
 ```
 
 
