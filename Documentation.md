@@ -15,7 +15,6 @@ python prosodic.py
 cd prosodic
 python
 import prosodic as p
-t = p.Text("hello world")
 ```
 
 ### How to open a text
