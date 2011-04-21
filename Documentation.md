@@ -36,7 +36,7 @@ w = p.Word('transparency',lang='en')             #           ... or word
 x.less()                # shows just attributes
 x.more()                # shows attributes and un-inherited methods
 x.dir()                 # shows attributes and all methods callable from this object
-help(x)                 # brings you to Python's interactive help screen showing t's documentation
+help(x)                 # brings you to Python's interactive help screen showing x's documentation
 ```
 
 
