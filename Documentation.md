@@ -40,19 +40,21 @@ help(x)                 # brings you to Python's interactive help screen showing
 ```
 
 
-### How to iterate over the children of x
+### How to iterate over the children of any object x
 ```python
-x.texts()               # returns a list of Texts
-x.stanzas()               # returns a list of Stanzas
-x.lines()               # returns a list of Stanzas
-x.words()               # returns a list of Stanzas
-x.syllables()               # returns a list of Stanzas
-x.syllableBodies()               # returns a list of Stanzas
-x.onsets()               # returns a list of Stanzas
-x.rimes()               # returns a list of Stanzas
-x.nuclei()               # returns a list of Stanzas
-x.codae()               # returns a list of Stanzas
-x.phonemes()               # returns a list of Stanzas
+## method 1: by returning a list of a specific entity
+
+x.texts()                # returns a list of Texts
+x.stanzas()              # returns a list of Stanzas
+x.lines()                # returns a list of Lines
+x.words()                # returns a list of Words
+x.syllables()            # returns a list of Syllables
+x.syllableBodies()       # returns a list of SyllableBodies
+x.onsets()               # returns a list of Onsets
+x.rimes()                # returns a list of Rimes
+x.nuclei()               # returns a list of Nuclei
+x.codae()                # returns a list of Codae
+x.phonemes()             # returns a list of Phonemes
 
 # all of these call: x.ents('_classname_')
 # eg:
@@ -65,6 +67,14 @@ x.ents('Word')       # returns a list of Syllable
 x.ents('Word',flattenList=False)
 #   or:
 x.ents('Word',False)
+
+## method 2: using x.children and x.descendants()
+import prosodic as p
+t = p.Text('Q: if i am a text/to what/do I give birth?')
+t.children       # A: stanzas
+t.descendants()  # A: stanzas
+#   the only difference is .children could be a list of lists (from Line to Word),
+#   whereas .descendants() always make sure the list is 'flat' (ie, not made of lists)
 ```
 
 
