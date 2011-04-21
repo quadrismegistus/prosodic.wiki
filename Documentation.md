@@ -71,16 +71,22 @@ t.descendants()  # A: stanzas
 
 ### [Python] How to iterate over lists
 ```python
+# directly
 for w in t.words():
-  print w
+  if len(w.syllables())>1:
+    print w
+
+# indirectly
+new_list = [w for w in t.words() if len(w.syllables())>1]
+print new_list
 ```
 
 ### How to access the features of any object x
 ```python
-w=p.Word('vocalization')
-s1=w.syllables()[0]        # first syllable
-s1.feature()               # return dictionary of all features
-s1.feature('prom.stress')  # return value of this feature if found
+w=p.Word('vocalize')                 # (create word)
+s1=w.syllables()[0]                  # (get first syllable)
+s1.feature()                         # return dictionary of all features
+s1.feature('prom.stress')            # return value of this feature if found
 
 w.feature('voice')                   # did not find feature here; returns nothing
 w.feature('voice',searchforit=True)  # returns: [(v, True), (k, False), (l, True), (z, True)]
