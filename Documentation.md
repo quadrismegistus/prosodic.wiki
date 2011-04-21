@@ -2,7 +2,7 @@ Two main "styles" of Prosodic:
 
 ## Front-end
 ### How to initiate prosodic
-```PythonLexer
+```python
 cd prosodic
 python prosodic.py
 ```
@@ -11,7 +11,7 @@ python prosodic.py
 
 ## Back-end
 ### How to initiate prosodic
-```PythonLexer
+```python
 cd prosodic
 python
 import prosodic as p
