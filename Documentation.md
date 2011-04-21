@@ -94,3 +94,18 @@ w.feature('voice',True)              # same as above
 w.feature('+voice',True)             # returns: [v, l, z]
 w.feature('-voice',True)             # returns: [k]
 ```
+
+### How to write function-based queries
+```python
+def is_allCV(word):   # returns True if each of word's syllables has shape 'CV'
+  sylls=word.syllables()
+  shapes=[syll.getShape() for syll in sylls]
+  for shape in shapes:
+    if shape!="CV":
+      return False
+  return True           # this point reached only if not yet returned False b/c (shape!=CV)
+
+t=p.Text('mieleni minun tekevi')
+cv_words = [ w for w in t.words() if is_allCV(w) ]
+print cv_words          # returns: [<Word.tekevi> ['te.ke.vi]]
+```
