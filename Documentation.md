@@ -31,6 +31,13 @@ t = p.Text('corpora/an_english.txt',lang='en')   # method 2: set the lang='xx' f
 w = p.Word('transparency',lang='en')             #           ... or word
 ```
 
+### How to change other configuration options interactively
+```python
+import prosodic as p
+print p.config                  # shows the current state of the 'config' dictionary
+p.config['print_to_screen']=0   # turn off printing
+```
+
 ### How to get help on any object x
 ```python
 x.less()                # shows just attributes
