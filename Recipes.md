@@ -15,7 +15,7 @@ text = p.Text("a cart he drove had broken down")
 # access the words as a *flattened* list [ambiguities are not represented]
 words = text.words()
 for word in words:
-    print word
+    print word # each word is now a mini-list of word objects, rather than a word object
 """ [this will print:]
 a	<'eɪ>
 cart	<'kɑrt>
