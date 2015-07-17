@@ -3,7 +3,24 @@ The following is a repository of "recipes": snippets of code which can be swappe
 # Working with lexical ambiguity
 Prosodic has a built-in layer of lexical ambiguity with regard to the stress of (primarily) monosyllabic words in English. A monosyllabic word can be either (a) definitely unstressed, (b) maybe unstressed, or (c) definitely stressed. For instance, the word "have" is in category (b); the word "a" in category (a); and the word "dove" (and all content words) in category (c).
 
-In Prosodic, the word
+One can access this ambiguity in Prosodic in the following way:
+```python
+# import prosodic (in same directory as prosodic-master folder)
+import prosodic as p
+# create a text object
+text = p.Text("a cart he drove had broken down")
+# access the words as a *flattened* list [ambiguities are not represented]
+words = text.words()
+for word in words:
+    print word
+"""a	<'eɪ>
+cart	<'kɑrt>
+he	<hiː>
+drove	<'droʊv>
+had	<hæd>
+broken	<'broʊ.kən>
+down	<'daʊn>"""
+```
 
 
 
