@@ -5,21 +5,39 @@ Prosodic has a built-in layer of lexical ambiguity with regard to the stress of 
 
 One can access this ambiguity in Prosodic in the following way:
 ```python
+
 # import prosodic (in same directory as prosodic-master folder)
 import prosodic as p
+
 # create a text object
 text = p.Text("a cart he drove had broken down")
+
 # access the words as a *flattened* list [ambiguities are not represented]
 words = text.words()
 for word in words:
     print word
-"""a	<'eɪ>
+""" [this will print:]
+a	<'eɪ>
 cart	<'kɑrt>
 he	<hiː>
 drove	<'droʊv>
 had	<hæd>
 broken	<'broʊ.kən>
 down	<'daʊn>"""
+
+# access the text's words, but *preserving the ambiguities*:
+words = text.words(flattenList=False)
+for word in words:
+    print word
+""" [this will print:]
+[<Word.a> ['eɪ], <Word.a> [ə]]
+[<Word.cart> ['kɑrt]]
+[<Word.he> [hiː]]
+[<Word.drove> ['droʊv]]
+[<Word.had> [hæd]]
+[<Word.broken> ['broʊ.kən]]
+[<Word.down> ['daʊn], <Word.down> [daʊn]]
+"""
 ```
 
 
