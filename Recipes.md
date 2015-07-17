@@ -15,7 +15,7 @@ text = p.Text("a cart he drove had broken down")
 # access the words as a *flattened* list [ambiguities are not represented]
 words = text.words()
 for word in words:
-    # each word is now a mini-list of word objects, rather than a word object
+    # each word is a word object in Prosodic
     print word
 """ [this will print:]
 a	<'eɪ>
@@ -30,6 +30,7 @@ down	<'daʊn>
 # access the text's words, but *preserving the ambiguities*:
 words = text.words(flattenList=False)
 for word in words:
+    # each word is now a mini-list of word objects, rather than a word object
     print word
 """ [this will print:]
 [<Word.a> ['eɪ], <Word.a> [ə]]
